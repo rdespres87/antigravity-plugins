@@ -32,6 +32,7 @@ After EVERY code change, refactor, or bug fix (before committing), run an advers
      - Options: `["(Recommended) Non, conserver en local (préserve les quotas des runners CI)", "Oui, pousser vers origin/main"]`
 
 ## 5. Mandatory 5-Phase Tracking & Test Protocol
+- **Fast-Track**: trivial edits `< 15` lines on non-critical files (typos, docs, single-line config) may skip the 5-phase banners and 8-axis local audit while keeping native lint/test validation.
 - Emit the phase banner **ONCE at each phase transition** as the first visible line (never repeat across intermediate tool calls within the same phase):
   1. `### [PHASE 1/5 : CONCEPTION & DÉVELOPPEMENT]` — Architecture, coding, idiomatic craft.
   2. `### [PHASE 2/5 : VALIDATION NATIVE & TESTS CI]` — Native toolchain (`cargo test && cargo clippy`, `tsc`, `pytest`).
