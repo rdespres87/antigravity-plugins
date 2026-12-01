@@ -8,8 +8,8 @@ All generated, refactored, or reviewed code MUST be strictly idiomatic (zero tra
 3. **Iterators**: Prefer iterator chains (`.iter().map().filter().fold()`) over C-style index loops unless mutating multiple indices simultaneously.
 4. **Type System**: Implement standard traits (`Default`, `Display`, `Debug`, `From`/`Into`, `TryFrom`, `AsRef`); use Newtypes to prevent primitive obsession and Typestates for compile-time state validity.
 5. **Real-Time / DSP / `no_std`**: Zero heap allocations (`Vec::push`, `Box`, `String`), zero blocking locks/I/O, zero panics on audio/RT threads; pre-allocate at init and use lock-free atomics/SPSC rings.
-6. **Lint Cleanliness**: `cargo clippy --all-targets -- -D warnings` must pass with 0 warnings; no undocumented `#[allow(...)]`.
-7. **Strict TDD**: Always follow `Red -> Verify Failure -> Green -> Refactor`. Write deterministic synthetic boundary/edge tests first, verify failure, implement minimal idiomatic fix, then refactor. Return `Result` or use `assert!`/`assert_eq!`/`matches!` in tests.
+6. **Lint Cleanliness**: `cargo clippy --all-targets -- -D warnings` must pass with 0 warnings; zero `#[allow(clippy::too_many_arguments)]` or `#[allow(clippy::too_many_lines)]` (use parameter structs and modular splits); no undocumented `#[allow(...)]`.
+7. **Strict TDD**: Always follow `Red -> Verify Failure -> Green -> Refactor`. Write deterministic synthetic boundary/edge tests first (ban `thread::sleep` in tests/polling; use channels, condvars, or `File::set_modified`), verify failure, implement minimal idiomatic fix, then refactor. Return `Result` or use `assert!`/`assert_eq!`/`matches!` in tests.
 
 ## 2. Other Language Standards
 - **TypeScript/JS**: Zero `any` (use `unknown` + guards), discriminated unions, `readonly`/`as const`, `const` over `let`/`var`, `?.`/`??`, immutable array methods, `async`/`await`.
@@ -21,7 +21,7 @@ After EVERY code change, refactor, or bug fix (before committing), run an advers
 
 ## 4. Git Commit Discipline & Two-Stage Consent Gates
 1. **Atomic & Bisectable**: One logical change per commit; never mix fixes and features; every commit must independently compile and pass full CI/tests/linters.
-2. **Docs Sync**: Update `README.md` / docs alongside any feature, config, hook, or API change.
+2. **Docs Sync**: Update `README.md` / docs alongside any feature, config, hook, or API change, and keep `docs/agent/SESSION_STATE.md` test/coverage metrics synced at milestones.
 3. **Zero Ephemeral References**: Code comments and commit messages MUST NEVER contain ticket/issue IDs (`JIRA-123`, `#42`, `E1`, `T-12`), phase/sprint/step/audit numbers (`Phase 16`, `Audit v8`, `Step 2`, `P0`), or plan IDs. Describe timeless domain intent only.
 4. **Strict Two-Stage Gates (`ask_question`)** — NEVER bundle `git commit` and `git push`:
    - **Gate A (Local Commit)**: Display unified diff, test status, and proposed message, then invoke `ask_question`:
